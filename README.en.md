@@ -1,12 +1,12 @@
-# ContractRoll Studio — v0.1.0 development preview
+# ContractRoll Studio — v1.0.0 formal distribution
 
-[Download development ZIP](ContractRollStudio-v0.1.0-dev.zip) · [SHA-256](ContractRollStudio-v0.1.0-dev.zip.sha256)
+[Download formal ZIP](ContractRollStudio-v1.0.0.zip) · [SHA-256 sidecar](ContractRollStudio-v1.0.0.zip.sha256)
 
 [日本語](README.md) · [MIT](LICENSE)
 
 **Explain a staged event-contract change with an ordered plan and concrete counterexamples, without touching a live service.** A local design-review workspace for independent development teams. Compatibility of final versions does not necessarily imply compatibility during a mixed-version rollout, especially when old message variants can remain. ContractRoll models only an explicitly enumerated finite event alphabet, then finds a minimum-action conditional rollout, rejected receiver examples, review and independently reproducible evidence.
 
-**Development preview; the actual Chromium gate remains OPEN.** Node logic/virtual-DOM, independent Python reconstruction, local HTTP, and a seven-service state search have passed. The cloud has no executable Chromium binary, so the actual-browser script exits 77. A standard free GitHub Actions workflow is prepared for actual interactions, real IndexedDB, downloads, responsive widths and accessible names. Screenshots have not been manually inspected; physical smartphones, other browsers and manual screen readers have not been tested.
+**Formal v1.0.0 distribution; actual Chromium acceptance passed for byte-identical runtime and tests in the development archive.** [Official standard GitHub Actions run](https://github.com/Masanori-Spec/contract-roll-studio/actions/runs/52296619109) (commit 05ed569e288f235abfd7da917d31aff43cbda976, job 161732906196). This formal archive changes release metadata, docs, evidence and archive-selection workflow only. Formal-name CI must be rerun after publication and is not claimed passed yet. Screenshots were not manually inspected; physical phones, other browsers and manual screen readers are untested.
 
 ## Run locally
 
@@ -41,12 +41,12 @@ Open http://127.0.0.1:8768/. Direct file:// is unsupported. Japanese by default;
 - Complete diagnostic/reviewed canonical JSON; JavaScript recompiler and independent Python set/tuple-state BFS. Coherent changes to the report and digest are detected by recomputation. Hashes are consistency checks, not signatures, author authentication, encryption or real-world validation. Both packets retain all model, witnesses and notes; not a redaction tool.
 - Single IndexedDB readwrite transaction stores current + previous snapshot with SHA checks and optimistic prior-hash conflict protection. A competing tab is refused; export unsaved backup and reload. Memory-only fallback and backup guidance if persistent storage unavailable. Browser data clearing or profile/quota failure may lose data.
 
-## Verified non-browser evidence
+## Verified evidence (byte-identical runtime and tests)
 
 - Node: 31 tests, including mixed-phase/retained/drain semantics, unsafe start, manual rejection, bounded search, strict declaration, stale reviews, backup conflict, seven bilingual virtual-DOM routes for blocked/safe/reviewed models, labels and unique IDs.
 - Independent Python: 68 synthetic packets (SAFE 22, BLOCKED 46, 63 diagnostic/5 reviewed), 4,825 discovered states, 20,273 checked transitions, 247 steps exactly matched, including coherent report-and-hash tampering refused. Fixed-timestamp examples are byte-reproducible across two generations.
 - Seven services/four topics: 4,000 discovered states / 18,600 transitions, minimum 18 actions (14 phase changes + four conditional drains). Exact independent Python parity; observed Node search 48ms, packet 88ms, 25,824 bytes. Timings depend on machine and input.
-- HTTP: 16 exact files, strict CSP, referrer/DNS/content-type checks. Actual browser gate still OPEN. The prepared script demands full manual scenario, strict declaration edit/draft, actual downloads and independent proof, actual isolated-context restore and two-tab conflict, 56 responsive width/language/route checks, 14 accessible-name views, table keyboard focus, actual 4,000-state browser packet, zero external attempts and zero page errors. These browser results have not yet been observed.
+- HTTP: 16 exact files, strict CSP, referrer/DNS/content-type checks. Actual Chromium 151.0.7922.34 on the verified development ZIP: ten checkpoints passed, including structured repair, blocked baseline, conditional drains/manual rehearsal, strict declaration draft, all nine model-bound reviews, actual downloads/independent Python recompile/tamper refusal, stale binding, actual isolated-context restore/previous/two-tab conflict, 56 responsive width/language/route checks, 14 accessible-name views, table keyboard focus, actual 4,000-state/18,600-transition/18-action browser-generated packet independently verified by Python (24/37ms, 25,824B), zero external attempts/requests and page errors. Timings depend on input/machine. Observed evidence (ZIP: ContractRollStudio/docs/evidence/browser-e2e-verified.json).
 
     node --test tests/*.test.js
     python3 tools/check_independent.py
@@ -57,7 +57,7 @@ Actual browser (use an already installed official executable):
 
     CONTRACTROLL_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/contractroll-browser-result
 
-The [prepared standard free CI](.github/workflows/browser-ci.yml) runs only for public repositories on Ubuntu 24.04, contents:read, 20-minute timeout, no cache/artifact upload/paid runner. Exact named development ZIP, SHA sidecar and manifest checked before tests. Actual acceptance is not claimed before the run.
+The [repeatable standard free CI](.github/workflows/browser-ci.yml) runs only for public repositories on Ubuntu 24.04, contents:read, 20-minute timeout, no cache/artifact upload/paid runner. Exact named formal ZIP, SHA sidecar and manifest checked before tests. Formal-name CI rerun remains pending.
 
 ## Limits
 

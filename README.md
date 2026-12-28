@@ -1,12 +1,12 @@
-# ContractRoll Studio — v0.1.0 開発版
+# ContractRoll Studio — v1.0.0 正式配布版
 
-[開発ZIPを入手](ContractRollStudio-v0.1.0-dev.zip) · [SHA-256](ContractRollStudio-v0.1.0-dev.zip.sha256)
+[正式ZIPを入手](ContractRollStudio-v1.0.0.zip) · [SHA-256](ContractRollStudio-v1.0.0.zip.sha256)
 
 [English](README.en.md) · [MIT](LICENSE)
 
 **イベント契約の変更を、実環境に触れず切替手順と反例で検討する。** 小さな独立開発チームの設計レビュー用ローカル作業台です。新版の送信者と旧版の受信者が混在し、旧イベントも残る場合、「目標版同士の互換」は切替中の互換を意味しません。ContractRollは宣言した有限イベント集合に限り、版混在・残留・条件付き排出操作を考慮した最少手順、具体的な拒否イベント、全レビュー・再検証可能な証拠を作ります。
 
-**開発版・実Chromiumゲート未達。** Nodeのロジック/仮想DOM、Python独立再構築、ローカルHTTP、7サービスの状態探索を検証済みです。現在のクラウドには実行できるChromium本体がなく、実ブラウザ脚本はexit 77。ブラウザ操作、実IndexedDB、ダウンロード、画面幅、アクセシブル名称を公式標準無料GitHub Actionsで確認する準備のみ完了。画面目視・物理スマホ・他ブラウザ・スクリーンリーダー手動検証も未実施です。
+**正式配布版 v1.0.0。実ブラウザ受入ゲート合格。** 開発ZIPの同一実装・同一試験コードで [公式無料標準GitHub Actions](https://github.com/Masanori-Spec/contract-roll-studio/actions/runs/52296619109)（commit 05ed569e288f235abfd7da917d31aff43cbda976、job 161732906196）を実行・成功確認しました。正式版は版情報・文書・証跡・配布ZIP選択workflowのみ変更し、実装・試験・検証ツールはバイト同一。正式ZIP名での公開後CIは再実行が必要（未実行）。スクリーンショット目視、物理端末、他ブラウザ、スクリーンリーダー手動検証は未実施です。
 
 ## 起動
 
@@ -42,12 +42,12 @@ http://127.0.0.1:8768/ を開きます。file:// は非対応。日本語既定�
 - 完全診断/レビュー済JSONをJavaScriptと独立Python set-state BFSで再構築。SHAは内容一致の証拠、署名・著者認証・暗号化・モデルの実世界妥当性ではありません。全宣言・反例・理由が残るため秘匿除去用ではありません。
 - IndexedDBの単一readwrite txで現在+直前のsnapshotとSHAを保持、prior-hash競合で別タブの変更を黙って上書きしない。未保存版をバックアップして再読込。保存障害時にメモリ運用/バックアップを表示。ローカルデータ消去や容量不足による喪失は防げません。
 
-## 検証済み（非ブラウザ）
+## 合格済み検証実績（開発ZIPと同一の実装・試験）
 
 - Node31テスト: 混在/残留/排出必要性、開始失敗、手動拒否、探索上限、厳格入力、stale、保存競合、日英7画面×閉塞/安全/レビュー済み仮想DOMラベル/重複ID。
 - Python独立set/tuple BFSと68合成packetを比較し、SAFE22・BLOCKED46、4,825候補状態、20,273遷移、247手順一致（診断63/レビュー済5）。整合した証明書のhashを更新しても分析内容の変更は拒否。固定時刻の合成例は生成2回でbyte一致。
 - 7サービス4トピック、4000状態/18600遷移、最少18動作（開始・完了計14+drain4）、Python独立照合。Node実測は探索48ms、packet88ms、25,824B（端末/入力依存）。
-- HTTP16ファイルexact bytes、厳格CSP/Referrer/DNS/Content-Type、外部リソースなし。実ブラウザ未実施。実脚本は合成デモ、手動・構造化編集、実ファイル出力を独立照合、実IndexedDB復元と競合、56幅/言語/画面と14アクセシブル名称、キーボード表操作、4000状態のブラウザpacket、外部0・ページエラー0を要求します。未達結果は未検証です。
+- HTTP16ファイルexact bytes、厳格CSP/Referrer/DNS/Content-Type。実Chromium 151.0.7922.34（検証済開発ZIP）で10チェック合格。契約修正、閉塞基準、条件付き残留/drainと手動リハ、厳格全宣言、全9レビュー・実ダウンロード・独立Python再構築/改変拒否、stale、実IndexedDB復元/2タブ競合、56幅/言語/画面、14アクセシブル名称・表キーボード操作、実4000状態/18600遷移/18動作packetの独立照合（24/37ms実測、25,824B）、外部試行/送信・ページエラー0。時間は機器/入力に依存。実測証跡 (ZIP: ContractRollStudio/docs/evidence/browser-e2e-verified.json)。
 
     node --test tests/*.test.js
     python3 tools/check_independent.py
@@ -58,7 +58,7 @@ http://127.0.0.1:8768/ を開きます。file:// は非対応。日本語既定�
 
     CONTRACTROLL_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/contractroll-browser-result
 
-[公式標準無料CI](.github/workflows/browser-ci.yml)は公開repoのみ・Ubuntu 24.04・contents:read・20分・no cache/artifact/paid runner、固定ZIP名+SHA sidecar+全manifestを照合後実行。実ブラウザgateはこの配布物で未達です。
+[公式標準無料CI](.github/workflows/browser-ci.yml)は公開repoのみ・Ubuntu 24.04・contents:read・20分・no cache/artifact/paid runner、固定ZIP名+SHA sidecar+全manifestを照合後実行。正式ZIP名での公開後再実行を予定。
 
 ## 制約
 
